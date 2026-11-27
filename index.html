@@ -405,7 +405,55 @@ let sales=JSON.parse(localStorage.getItem('sp_sales')||'[]');
 let clients=JSON.parse(localStorage.getItem('sp_clients')||'[]');
 let currency=localStorage.getItem('sp_currency')||'₽';
 let editingId=null;
+let reportRange='today';
 
+function chooseReport(range){
+ reportRange=range;
+ renderReport();
+}
+
+function renderReport(){
+ const now=new Date();
+ const start=new Date(now);
+ start.setHours(0,0,0,0);
+
+ if(reportRange==='week')start.setDate(start.getDate()-6);
+ if(reportRange==='month')start.setDate(start.getDate()-29);
+
+ const filtered=sales.filter(s=>{
+  let time=Number(s.timestamp)||0;
+
+  if(!time){
+   const match=String(s.date||'').match(
+    /(\d{1,2})\.(\d{1,2})\.(\d{4})(?:,\s*(\d{1,2}):(\d{2}):(\d{2}))?/
+   );
+
+   if(match){
+    time=new Date(
+     Number(match[3]),
+     Number(match[2])-1,
+     Number(match[1]),
+     Number(match[4]||0),
+     Number(match[5]||0),
+     Number(match[6]||0)
+    ).getTime();
+   }
+  }
+
+  return time>=start.getTime() && time<=now.getTime();
+ });
+
+ const revenue=filtered.reduce((a,s)=>a+s.price*s.qty,0);
+ const cost=filtered.reduce((a,s)=>a+s.buy*s.qty,0);
+ const profit=revenue-cost;
+ const qty=filtered.reduce((a,s)=>a+s.qty,0);
+
+ el('rRevenue').textContent=money(revenue);
+ el('rCost').textContent=money(cost);
+ el('rProfit').textContent=money(profit);
+ el('rCount').textContent=filtered.length;
+ el('rQty').textContent=qty;
+ }
 function el(id){return document.getElementById(id)}
 
 function save(){
