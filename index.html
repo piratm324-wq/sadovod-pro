@@ -1,0 +1,714 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10251b">
+<title>Садовод Про</title>
+
+<style>
+:root{
+ --bg:#0d1b14;
+ --surface:#17291f;
+ --surface2:#20372a;
+ --border:#304c39;
+ --green:#83d99a;
+ --green2:#4eae6b;
+ --text:#f2f7f2;
+ --muted:#a6b9aa;
+ --red:#d85c5c;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ font-family:Arial,sans-serif;
+ background:var(--bg);
+ color:var(--text);
+ min-height:100vh;
+}
+header{
+ padding:22px 18px 19px;
+ background:linear-gradient(120deg,#183b27,#10251b);
+ border-bottom:1px solid var(--border);
+}
+header h1{font-size:25px;color:var(--green)}
+header p{font-size:12px;color:var(--muted);margin-top:6px}
+main{padding:18px;padding-bottom:100px;max-width:850px;margin:auto}
+h2{font-size:23px;margin-bottom:18px}
+h3{font-size:16px;margin-bottom:14px}
+.card{
+ background:linear-gradient(145deg,#1b3023,#16271d);
+ border:1px solid var(--border);
+ border-radius:17px;
+ padding:17px;
+ margin-bottom:14px;
+ box-shadow:0 5px 18px #00000018;
+}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+.menu{
+ background:var(--surface);
+ border:1px solid var(--border);
+ border-radius:16px;
+ padding:19px 10px;
+ text-align:center;
+ cursor:pointer;
+ transition:.2s;
+}
+.menu:active{transform:scale(.97)}
+.menu .ico{font-size:27px;margin-bottom:10px}
+.menu b{font-size:14px}
+button{
+ border:0;
+ background:var(--green);
+ color:#10251b;
+ padding:12px 16px;
+ border-radius:11px;
+ font-weight:bold;
+ font-size:13px;
+ cursor:pointer;
+ transition:.2s;
+}
+button:active{transform:scale(.97)}
+button.secondary{background:#34513d;color:white}
+button.danger{background:#a83e3e;color:white}
+button.edit{background:#345e43;color:#c5f3d0}
+input,select{
+ width:100%;
+ padding:14px;
+ margin:7px 0 13px;
+ border:1px solid var(--border);
+ border-radius:11px;
+ background:#102017;
+ color:white;
+ outline:none;
+ font-size:14px;
+}
+input:focus,select:focus{border-color:var(--green)}
+label{font-size:13px;color:#c0d0c3}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.small{font-size:12px;color:var(--muted);line-height:1.6}
+.green{color:var(--green)}
+.item{padding:14px 0;border-bottom:1px solid var(--border)}
+.item:last-child{border:0}
+.item-actions{display:flex;gap:8px;margin-top:11px;flex-wrap:wrap}
+.item-actions button{padding:9px 13px}
+.hidden{display:none!important}
+nav{
+ position:fixed;
+ bottom:0;left:0;right:0;
+ display:flex;
+ justify-content:space-around;
+ background:#14251b;
+ border-top:1px solid var(--border);
+ padding:10px 3px calc(10px + env(safe-area-inset-bottom));
+ z-index:5;
+}
+nav button{
+ background:transparent;
+ color:var(--muted);
+ padding:8px 5px;
+ font-size:11px;
+}
+nav button.active{color:var(--green)}
+.stat{font-size:24px;font-weight:bold;margin-top:9px}
+.stat-card{
+ background:linear-gradient(145deg,#203b2a,#172a20);
+ border:1px solid var(--border);
+ border-radius:16px;
+ padding:17px 13px;
+}
+.welcome{
+ position:fixed;inset:0;z-index:10;
+ background:radial-gradient(circle at 50% 35%,#28583a,#10251b 65%);
+ display:flex;flex-direction:column;
+ justify-content:center;align-items:center;
+ text-align:center;padding:25px;
+ transition:opacity .7s;
+}
+.welcome h1{font-size:32px;color:#a6edb5;letter-spacing:2px;margin-bottom:15px}
+.welcome p{color:#d0dfd3;margin-bottom:35px}
+.welcome button{font-size:16px;padding:15px 28px}
+.logo{font-size:65px;margin-bottom:22px}
+.section-label{
+ color:var(--green);
+ font-size:12px;
+ font-weight:bold;
+ text-transform:uppercase;
+ letter-spacing:1px;
+ margin-bottom:12px;
+}
+.badge{
+ display:inline-block;
+ background:#294a34;
+ color:#a9e8b8;
+ border-radius:20px;
+ padding:5px 9px;
+ font-size:11px;
+}
+.form-title{color:var(--green)}
+@media(min-width:600px){
+ .grid{grid-template-columns:repeat(3,1fr)}
+ .stats-grid{grid-template-columns:repeat(4,1fr)}
+}
+</style>
+</head>
+
+<body>
+
+<div class="welcome" id="welcome">
+ <div class="logo">🌿</div>
+ <h1>САДОВОД ПРО</h1>
+ <p>ДОБРО ПОЖАЛОВАТЬ!</p>
+ <button onclick="enterApp()">Начать работу</button>
+ <p class="small" style="margin-top:25px">Управление закупками и складом</p>
+</div>
+
+<header>
+ <h1>🌿 Садовод Про</h1>
+ <p>Система управления торговлей</p>
+</header>
+
+<main>
+
+<section id="home">
+ <div class="section-label">Обзор бизнеса</div>
+ <h2>Главная</h2>
+
+ <div class="grid stats-grid">
+  <div class="stat-card">
+   <div class="small">Товаров</div>
+   <div class="stat green" id="totalProducts">0</div>
+  </div>
+  <div class="stat-card">
+   <div class="small">Остаток</div>
+   <div class="stat green" id="totalStock">0</div>
+  </div>
+  <div class="stat-card">
+   <div class="small">Продажи</div>
+   <div class="stat" id="totalSales">0 ₽</div>
+  </div>
+  <div class="stat-card">
+   <div class="small">Прибыль</div>
+   <div class="stat green" id="totalProfit">0 ₽</div>
+  </div>
+ </div>
+
+ <h3 style="margin-top:25px">Разделы приложения</h3>
+ <div class="grid">
+  <div class="menu" onclick="showPage('products')"><div class="ico">📦</div><b>Товары</b></div>
+  <div class="menu" onclick="showPage('purchases')"><div class="ico">🛒</div><b>Закупки</b></div>
+  <div class="menu" onclick="showPage('warehouse')"><div class="ico">🏬</div><b>Склад</b></div>
+  <div class="menu" onclick="showPage('sales')"><div class="ico">💰</div><b>Продажи</b></div>
+  <div class="menu" onclick="showPage('clients')"><div class="ico">👥</div><b>Клиенты</b></div>
+  <div class="menu" onclick="showPage('stats')"><div class="ico">📊</div><b>Статистика</b></div>
+  <div class="menu" onclick="showPage('settings')"><div class="ico">⚙️</div><b>Настройки</b></div>
+ </div>
+</section>
+
+<section id="products" class="hidden">
+ <div class="section-label">Каталог</div>
+ <h2>Товары</h2>
+
+ <div class="card hidden" id="editCard">
+  <h3 class="form-title">✏️ Редактирование товара</h3>
+
+  <label>Название товара</label>
+  <input id="editName" placeholder="Название товара">
+
+  <label>Артикул</label>
+  <input id="editCode" placeholder="Артикул">
+
+  <label>Закупочная цена</label>
+  <input id="editBuy" type="number" min="0" step="0.01">
+
+  <label>Цена продажи</label>
+  <input id="editSell" type="number" min="0" step="0.01">
+
+  <label>Количество</label>
+  <input id="editQty" type="number" min="0" step="1">
+
+  <button onclick="updateProduct()">Сохранить изменения</button>
+  <button class="secondary" onclick="cancelEdit()" style="margin-top:8px">Отмена</button>
+ </div>
+
+ <div class="card">
+  <h3>Добавить товар</h3>
+
+  <label>Название товара</label>
+  <input id="pName" placeholder="Например: Футболка">
+
+  <label>Артикул</label>
+  <input id="pCode" placeholder="Артикул">
+
+  <label>Закупочная цена</label>
+  <input id="pBuy" type="number" min="0" step="0.01" placeholder="0">
+
+  <label>Цена продажи</label>
+  <input id="pSell" type="number" min="0" step="0.01" placeholder="0">
+
+  <label>Количество</label>
+  <input id="pQty" type="number" min="0" step="1" placeholder="0">
+
+  <button onclick="addProduct()">+ Добавить товар</button>
+ </div>
+
+ <div class="card">
+  <h3>Список товаров</h3>
+  <div id="productList" class="small">Товаров пока нет</div>
+ </div>
+</section>
+
+<section id="purchases" class="hidden">
+ <div class="section-label">Поступление товара</div>
+ <h2>Закупки</h2>
+ <div class="card">
+  <h3>Оформить закупку</h3>
+  <label>Товар</label>
+  <select id="purchaseProduct"></select>
+  <label>Количество</label>
+  <input id="purchaseQty" type="number" min="1" step="1" placeholder="Количество">
+  <button onclick="addPurchase()">Сохранить закупку</button>
+ </div>
+ <div class="card">
+  <h3>История закупок</h3>
+  <div id="purchaseList" class="small">Закупок пока нет</div>
+ </div>
+</section>
+
+<section id="warehouse" class="hidden">
+ <div class="section-label">Учёт остатков</div>
+ <h2>Склад</h2>
+ <div class="card">
+  <h3>Текущие остатки</h3>
+  <div id="warehouseList">Нет товаров</div>
+ </div>
+</section>
+
+<section id="sales" class="hidden">
+ <div class="section-label">Реализация товара</div>
+ <h2>Продажи</h2>
+ <div class="card">
+  <h3>Оформить продажу</h3>
+  <label>Товар</label>
+  <select id="saleProduct"></select>
+  <label>Количество</label>
+  <input id="saleQty" type="number" min="1" step="1" placeholder="Количество">
+  <button onclick="addSale()">Продать</button>
+ </div>
+ <div class="card">
+  <h3>История продаж</h3>
+  <div id="saleList" class="small">Продаж пока нет</div>
+ </div>
+</section>
+
+<section id="clients" class="hidden">
+ <div class="section-label">Покупатели</div>
+ <h2>Клиенты</h2>
+ <div class="card">
+  <h3>Добавить клиента</h3>
+  <label>Имя клиента</label>
+  <input id="clientName" placeholder="Имя">
+  <label>Телефон</label>
+  <input id="clientPhone" placeholder="+7...">
+  <button onclick="addClient()">+ Добавить клиента</button>
+ </div>
+ <div class="card">
+  <h3>Список клиентов</h3>
+  <div id="clientList" class="small">Клиентов пока нет</div>
+ </div>
+</section>
+
+<section id="stats" class="hidden">
+ <div class="section-label">Финансовый обзор</div>
+ <h2>Статистика</h2>
+ <div class="card"><div class="small">Общая выручка</div><div class="stat green" id="sRevenue">0 ₽</div></div>
+ <div class="card"><div class="small">Себестоимость проданного</div><div class="stat" id="sCost">0 ₽</div></div>
+ <div class="card"><div class="small">Прибыль</div><div class="stat green" id="sProfit">0 ₽</div></div>
+ <div class="card"><div class="small">Количество продаж</div><div class="stat" id="sCount">0</div></div>
+</section>
+
+<section id="settings" class="hidden">
+ <div class="section-label">Управление приложением</div>
+ <h2>Настройки</h2>
+
+ <div class="card">
+  <h3>Валюта</h3>
+  <select id="currency" onchange="saveCurrency()">
+   <option value="₽">Российский рубль (₽)</option>
+   <option value="$">Доллар ($)</option>
+   <option value="ЅМ">Сомони (ЅМ)</option>
+  </select>
+ </div>
+
+ <div class="card">
+  <h3>Управление товарами</h3>
+  <p class="small" style="margin-bottom:12px">Удалить все товары и обнулить склад. История продаж, закупок и клиенты останутся.</p>
+  <button class="danger" onclick="resetProducts()">Сбросить все товары</button>
+ </div>
+
+ <div class="card">
+  <h3>Данные приложения</h3>
+  <button class="secondary" onclick="exportData()">Скачать резервную копию</button>
+  <br><br>
+  <button class="danger" onclick="clearData()">Удалить все данные</button>
+ </div>
+
+ <div class="card">
+  <div class="small">Садовод Про · Версия 1.1</div>
+  <div class="badge" style="margin-top:9px">Система складского учёта</div>
+ </div>
+</section>
+
+</main>
+
+<nav>
+ <button class="active" onclick="showPage('home',this)">Главная</button>
+ <button onclick="showPage('products',this)">Товары</button>
+ <button onclick="showPage('warehouse',this)">Склад</button>
+ <button onclick="showPage('sales',this)">Продажи</button>
+ <button onclick="showPage('settings',this)">Настройки</button>
+</nav>
+
+<script>
+let products=JSON.parse(localStorage.getItem('sp_products')||'[]');
+let purchases=JSON.parse(localStorage.getItem('sp_purchases')||'[]');
+let sales=JSON.parse(localStorage.getItem('sp_sales')||'[]');
+let clients=JSON.parse(localStorage.getItem('sp_clients')||'[]');
+let currency=localStorage.getItem('sp_currency')||'₽';
+let editingId=null;
+
+function el(id){return document.getElementById(id)}
+
+function save(){
+ localStorage.setItem('sp_products',JSON.stringify(products));
+ localStorage.setItem('sp_purchases',JSON.stringify(purchases));
+ localStorage.setItem('sp_sales',JSON.stringify(sales));
+ localStorage.setItem('sp_clients',JSON.stringify(clients));
+}
+
+function money(n){
+ return Number(n||0).toLocaleString('ru-RU')+' '+currency;
+}
+
+function enterApp(){
+ el('welcome').style.opacity='0';
+ setTimeout(()=>{
+  let w=el('welcome');
+  if(w)w.remove();
+ },700);
+}
+
+function showPage(id,btn){
+ document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
+ el(id).classList.remove('hidden');
+
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+
+ if(btn){
+  btn.classList.add('active');
+ }else{
+  document.querySelectorAll('nav button').forEach(b=>{
+   if(b.getAttribute('onclick')?.includes("'"+id+"'"))b.classList.add('active');
+  });
+ }
+
+ refresh();
+}
+
+function addProduct(){
+ let name=el('pName').value.trim();
+ let buy=Number(el('pBuy').value);
+ let sell=Number(el('pSell').value);
+ let qty=Number(el('pQty').value);
+
+ if(!name||el('pBuy').value===''||el('pSell').value===''||el('pQty').value===''||
+ buy<0||sell<0||qty<0||!Number.isFinite(buy+sell+qty)||!Number.isInteger(qty)){
+  alert('Заполни все поля правильно');
+  return;
+ }
+
+ products.push({
+  id:Date.now(),
+  name,
+  code:el('pCode').value.trim(),
+  buy,sell,qty
+ });
+
+ save();
+
+ ['pName','pCode','pBuy','pSell','pQty'].forEach(id=>el(id).value='');
+
+ refresh();
+ alert('Товар добавлен');
+}
+
+function editProduct(id){
+ let p=products.find(x=>x.id===id);
+ if(!p)return;
+
+ editingId=id;
+
+ el('editName').value=p.name;
+ el('editCode').value=p.code||'';
+ el('editBuy').value=p.buy;
+ el('editSell').value=p.sell;
+ el('editQty').value=p.qty;
+
+ el('editCard').classList.remove('hidden');
+
+ el('editCard').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function updateProduct(){
+ let p=products.find(x=>x.id===editingId);
+ if(!p)return;
+
+ let name=el('editName').value.trim();
+ let buy=Number(el('editBuy').value);
+ let sell=Number(el('editSell').value);
+ let qty=Number(el('editQty').value);
+
+ if(!name||el('editBuy').value===''||el('editSell').value===''||el('editQty').value===''||
+ buy<0||sell<0||qty<0||!Number.isFinite(buy+sell+qty)||!Number.isInteger(qty)){
+  alert('Проверь заполнение полей');
+  return;
+ }
+
+ p.name=name;
+ p.code=el('editCode').value.trim();
+ p.buy=buy;
+ p.sell=sell;
+ p.qty=qty;
+
+ save();
+ cancelEdit();
+ refresh();
+ alert('Изменения сохранены');
+}
+
+function cancelEdit(){
+ editingId=null;
+ el('editCard').classList.add('hidden');
+
+ ['editName','editCode','editBuy','editSell','editQty'].forEach(id=>{
+  el(id).value='';
+ });
+}
+
+function deleteProduct(id){
+ if(!confirm('Удалить товар?'))return;
+
+ products=products.filter(p=>p.id!==id);
+
+ if(editingId===id)cancelEdit();
+
+ save();
+ refresh();
+}
+
+function addPurchase(){
+ let id=Number(el('purchaseProduct').value);
+ let qty=Number(el('purchaseQty').value);
+ let p=products.find(x=>x.id===id);
+
+ if(!p||!Number.isInteger(qty)||qty<=0){
+  alert('Выбери товар и укажи количество');
+  return;
+ }
+
+ p.qty+=qty;
+
+ purchases.unshift({
+  name:p.name,
+  qty,
+  date:new Date().toLocaleString('ru-RU'),
+  sum:p.buy*qty
+ });
+
+ el('purchaseQty').value='';
+ save();
+ refresh();
+ alert('Закупка сохранена');
+}
+
+function addSale(){
+ let id=Number(el('saleProduct').value);
+ let qty=Number(el('saleQty').value);
+ let p=products.find(x=>x.id===id);
+
+ if(!p||!Number.isInteger(qty)||qty<=0){
+  alert('Выбери товар и укажи количество');
+  return;
+ }
+
+ if(p.qty<qty){
+  alert('Недостаточно товара на складе');
+  return;
+ }
+
+ p.qty-=qty;
+
+ sales.unshift({
+  name:p.name,
+  qty,
+  price:p.sell,
+  buy:p.buy,
+  date:new Date().toLocaleString('ru-RU')
+ });
+
+ el('saleQty').value='';
+ save();
+ refresh();
+ alert('Продажа оформлена');
+}
+
+function addClient(){
+ let name=el('clientName').value.trim();
+ let phone=el('clientPhone').value.trim();
+
+ if(!name){
+  alert('Введи имя клиента');
+  return;
+ }
+
+ clients.push({name,phone});
+
+ el('clientName').value='';
+ el('clientPhone').value='';
+
+ save();
+ refresh();
+ alert('Клиент добавлен');
+}
+
+function refresh(){
+ el('totalProducts').textContent=products.length;
+ el('totalStock').textContent=products.reduce((a,p)=>a+Number(p.qty||0),0);
+
+ let revenue=sales.reduce((a,s)=>a+s.price*s.qty,0);
+ let cost=sales.reduce((a,s)=>a+s.buy*s.qty,0);
+ let profit=revenue-cost;
+
+ el('totalSales').textContent=money(revenue);
+ el('totalProfit').textContent=money(profit);
+
+ el('sRevenue').textContent=money(revenue);
+ el('sCost').textContent=money(cost);
+ el('sProfit').textContent=money(profit);
+ el('sCount').textContent=sales.length;
+
+ el('productList').innerHTML=products.length?products.map(p=>`
+ <div class="item">
+  <div class="row">
+   <b>${escapeHTML(p.name)}</b>
+   <span class="green">${money(p.sell)}</span>
+  </div>
+  <div class="small">
+   Артикул: ${escapeHTML(p.code||'—')}<br>
+   Закупка: ${money(p.buy)}<br>
+   Остаток: <b>${p.qty} шт.</b>
+  </div>
+  <div class="item-actions">
+   <button class="edit" onclick="editProduct(${p.id})">✏️ Редактировать</button>
+   <button class="danger" onclick="deleteProduct(${p.id})">Удалить</button>
+  </div>
+ </div>`).join(''):'Товаров пока нет';
+
+ el('warehouseList').innerHTML=products.length?products.map(p=>`
+ <div class="item row">
+  <span>${escapeHTML(p.name)}</span>
+  <b class="green">${p.qty} шт.</b>
+ </div>`).join(''):'Нет товаров';
+
+ el('purchaseProduct').innerHTML=products.map(p=>
+  `<option value="${p.id}">${escapeHTML(p.name)}</option>`
+ ).join('');
+
+ el('saleProduct').innerHTML=products.map(p=>
+  `<option value="${p.id}">${escapeHTML(p.name)} — ${p.qty} шт.</option>`
+ ).join('');
+
+ el('purchaseList').innerHTML=purchases.length?purchases.map(x=>`
+ <div class="item">
+  ${escapeHTML(x.name)} · +${x.qty} шт.
+  <div class="small">${escapeHTML(x.date)} · ${money(x.sum)}</div>
+ </div>`).join(''):'Закупок пока нет';
+
+ el('saleList').innerHTML=sales.length?sales.map(x=>`
+ <div class="item">
+  ${escapeHTML(x.name)} · ${x.qty} шт.
+  <div class="small">${escapeHTML(x.date)} · ${money(x.price*x.qty)}</div>
+ </div>`).join(''):'Продаж пока нет';
+
+ el('clientList').innerHTML=clients.length?clients.map(x=>`
+ <div class="item">
+  <b>${escapeHTML(x.name)}</b>
+  <div class="small">${escapeHTML(x.phone||'Телефон не указан')}</div>
+ </div>`).join(''):'Клиентов пока нет';
+}
+
+function resetProducts(){
+ if(!products.length){
+  alert('Список товаров уже пуст');
+  return;
+ }
+
+ if(!confirm('Удалить ВСЕ товары и обнулить склад? История продаж, закупок и клиенты останутся.'))return;
+
+ products=[];
+ cancelEdit();
+ save();
+ refresh();
+
+ alert('Все товары удалены. Склад очищен.');
+}
+
+function saveCurrency(){
+ currency=el('currency').value;
+ localStorage.setItem('sp_currency',currency);
+ refresh();
+}
+
+function exportData(){
+ let data={products,purchases,sales,clients,currency};
+ let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+ let url=URL.createObjectURL(blob);
+ let a=document.createElement('a');
+
+ a.href=url;
+ a.download='sadovod-pro-backup.json';
+ a.click();
+
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+function clearData(){
+ if(!confirm('Удалить все товары, закупки, продажи и клиентов?'))return;
+
+ products=[];
+ purchases=[];
+ sales=[];
+ clients=[];
+
+ cancelEdit();
+ save();
+ refresh();
+
+ alert('Все данные удалены');
+}
+
+function escapeHTML(s){
+ return String(s).replace(/[&<>"']/g,c=>({
+  '&':'&amp;',
+  '<':'&lt;',
+  '>':'&gt;',
+  '"':'&quot;',
+  "'":'&#39;'
+ }[c]));
+}
+
+el('currency').value=currency;
+refresh();
+</script>
+</body>
+</html>
