@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -6,787 +5,1127 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#10251b">
 <title>Садовод Про</title>
-
 <style>
 :root{
- --bg:#0d1b14;
- --surface:#17291f;
- --surface2:#20372a;
- --border:#304c39;
- --green:#83d99a;
- --green2:#4eae6b;
- --text:#f2f7f2;
- --muted:#a6b9aa;
- --red:#d85c5c;
+  --bg:#0b1710;
+  --surface:#13241a;
+  --surface2:#1a3023;
+  --surface3:#213d2c;
+  --border:#2f4d39;
+  --border2:#3d6349;
+  --green:#8ee0a3;
+  --green2:#5cbd77;
+  --green3:#3f8f57;
+  --text:#eef6ef;
+  --muted:#9db4a2;
+  --red:#e26666;
+  --red2:#b84141;
+  --amber:#e0c26a;
+  --blue:#6ab0e0;
+  --radius:16px;
+  --radius-sm:11px;
+  --shadow:0 6px 22px rgba(0,0,0,.28);
+  --trans:.22s cubic-bezier(.4,0,.2,1);
 }
-*{box-sizing:border-box;margin:0;padding:0}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
 body{
- font-family:Arial,sans-serif;
- background:var(--bg);
- color:var(--text);
- min-height:100vh;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  line-height:1.5;
+  font-size:15px;
+  -webkit-font-smoothing:antialiased;
 }
+.welcome{
+  position:fixed;inset:0;z-index:100;
+  background:radial-gradient(circle at 50% 32%,#2b6142,#0b1710 68%);
+  display:flex;flex-direction:column;
+  justify-content:center;align-items:center;
+  text-align:center;padding:28px;
+  transition:opacity .6s ease, transform .6s ease;
+}
+.welcome.hide{opacity:0;transform:scale(1.05);pointer-events:none}
+.welcome .logo{font-size:72px;margin-bottom:24px;animation:float 3s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.welcome h1{font-size:34px;color:#b3f2c4;letter-spacing:3px;margin-bottom:14px;font-weight:800}
+.welcome p{color:#cfe2d4;margin-bottom:36px;font-size:14px;letter-spacing:1px}
+.welcome button{font-size:16px;padding:16px 32px;border-radius:14px}
 header{
- padding:22px 18px 19px;
- background:linear-gradient(120deg,#183b27,#10251b);
- border-bottom:1px solid var(--border);
+  padding:20px 18px 18px;
+  background:linear-gradient(125deg,#1a3d29,#0f231a);
+  border-bottom:1px solid var(--border);
+  position:sticky;top:0;z-index:20;
+  backdrop-filter:blur(8px);
 }
-header h1{font-size:25px;color:var(--green)}
-header p{font-size:12px;color:var(--muted);margin-top:6px}
-main{padding:18px;padding-bottom:100px;max-width:850px;margin:auto}
-h2{font-size:23px;margin-bottom:18px}
-h3{font-size:16px;margin-bottom:14px}
+header h1{font-size:22px;color:var(--green);font-weight:800;letter-spacing:.5px}
+header p{font-size:12px;color:var(--muted);margin-top:4px;letter-spacing:.3px}
+main{
+  padding:18px;
+  padding-bottom:110px;
+  max-width:900px;
+  margin:auto;
+  animation:fadeIn .3s ease;
+}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+h2{font-size:22px;margin-bottom:18px;font-weight:800}
+h3{font-size:15px;margin-bottom:14px;font-weight:700;color:var(--text)}
 .card{
- background:linear-gradient(145deg,#1b3023,#16271d);
- border:1px solid var(--border);
- border-radius:17px;
- padding:17px;
- margin-bottom:14px;
- box-shadow:0 5px 18px #00000018;
+  background:linear-gradient(150deg,var(--surface2),var(--surface));
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:17px;
+  margin-bottom:14px;
+  box-shadow:var(--shadow);
 }
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
 .menu{
- background:var(--surface);
- border:1px solid var(--border);
- border-radius:16px;
- padding:19px 10px;
- text-align:center;
- cursor:pointer;
- transition:.2s;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:20px 10px;
+  text-align:center;
+  cursor:pointer;
+  transition:var(--trans);
+  user-select:none;
 }
+.menu:hover{background:var(--surface2);border-color:var(--border2);transform:translateY(-2px)}
 .menu:active{transform:scale(.97)}
-.menu .ico{font-size:27px;margin-bottom:10px}
-.menu b{font-size:14px}
+.menu .ico{font-size:28px;margin-bottom:10px;display:block}
+.menu b{font-size:13px;font-weight:600}
 button{
- border:0;
- background:var(--green);
- color:#10251b;
- padding:12px 16px;
- border-radius:11px;
- font-weight:bold;
- font-size:13px;
- cursor:pointer;
- transition:.2s;
+  border:0;
+  background:linear-gradient(135deg,var(--green2),var(--green3));
+  color:#0b1710;
+  padding:13px 17px;
+  border-radius:var(--radius-sm);
+  font-weight:700;
+  font-size:14px;
+  cursor:pointer;
+  transition:var(--trans);
+  font-family:inherit;
+  letter-spacing:.2px;
+  width:100%;
 }
+button:hover{filter:brightness(1.08)}
 button:active{transform:scale(.97)}
-button.secondary{background:#34513d;color:white}
-button.danger{background:#a83e3e;color:white}
-button.edit{background:#345e43;color:#c5f3d0}
-input,select{
- width:100%;
- padding:14px;
- margin:7px 0 13px;
- border:1px solid var(--border);
- border-radius:11px;
- background:#102017;
- color:white;
- outline:none;
- font-size:14px;
+button.secondary{
+  background:var(--surface3);
+  color:var(--text);
+  border:1px solid var(--border2);
 }
-input:focus,select:focus{border-color:var(--green)}
-label{font-size:13px;color:#c0d0c3}
+button.danger{
+  background:linear-gradient(135deg,var(--red),var(--red2));
+  color:#fff;
+}
+button.edit{
+  background:var(--surface3);
+  color:var(--green);
+  border:1px solid var(--border2);
+}
+button:disabled{opacity:.45;cursor:not-allowed;transform:none!important;filter:none!important}
+input,select,textarea{
+  width:100%;
+  padding:13px 14px;
+  margin:6px 0 12px;
+  border:1px solid var(--border);
+  border-radius:var(--radius-sm);
+  background:#0d1b13;
+  color:var(--text);
+  outline:none;
+  font-size:14px;
+  font-family:inherit;
+  transition:var(--trans);
+}
+input:focus,select:focus{border-color:var(--green2);background:#112218;box-shadow:0 0 0 3px rgba(92,189,119,.14)}
+input.error,select.error{border-color:var(--red);box-shadow:0 0 0 3px rgba(226,102,102,.14)}
+label{font-size:12.5px;color:#c2d3c6;display:block;margin-top:6px;font-weight:600;letter-spacing:.2px}
 .row{display:flex;justify-content:space-between;gap:10px;align-items:center}
-.small{font-size:12px;color:var(--muted);line-height:1.6}
+.small{font-size:12.5px;color:var(--muted);line-height:1.65}
 .green{color:var(--green)}
-.item{padding:14px 0;border-bottom:1px solid var(--border)}
-.item:last-child{border:0}
+.muted{color:var(--muted)}
+.mt{margin-top:14px}
+.item{padding:13px 0;border-bottom:1px solid var(--border)}
+.item:last-child{border:0;padding-bottom:0}
+.item:first-child{padding-top:0}
 .item-actions{display:flex;gap:8px;margin-top:11px;flex-wrap:wrap}
-.item-actions button{padding:9px 13px}
+.item-actions button{width:auto;padding:9px 14px;font-size:13px}
 .hidden{display:none!important}
 nav{
- position:fixed;
- bottom:0;left:0;right:0;
- display:flex;
- justify-content:space-around;
- background:#14251b;
- border-top:1px solid var(--border);
- padding:10px 3px calc(10px + env(safe-area-inset-bottom));
- z-index:5;
+  position:fixed;
+  bottom:0;left:0;right:0;
+  display:flex;
+  justify-content:space-around;
+  background:rgba(16,30,21,.96);
+  backdrop-filter:blur(12px);
+  border-top:1px solid var(--border);
+  padding:9px 4px calc(9px + env(safe-area-inset-bottom));
+  z-index:30;
 }
 nav button{
- background:transparent;
- color:var(--muted);
- padding:8px 5px;
- font-size:11px;
+  background:transparent;
+  color:var(--muted);
+  padding:8px 4px;
+  font-size:11px;
+  font-weight:600;
+  width:auto;
+  flex:1;
+  border-radius:10px;
+  transition:var(--trans);
 }
-nav button.active{color:var(--green)}
-.stat{font-size:24px;font-weight:bold;margin-top:9px}
+nav button:hover{color:var(--green);background:rgba(92,189,119,.08)}
+nav button.active{color:var(--green);background:rgba(92,189,119,.12)}
+.stat{font-size:23px;font-weight:800;margin-top:9px;letter-spacing:-.5px}
 .stat-card{
- background:linear-gradient(145deg,#203b2a,#172a20);
- border:1px solid var(--border);
- border-radius:16px;
- padding:17px 13px;
+  background:linear-gradient(150deg,var(--surface3),var(--surface2));
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:16px 13px;
+  transition:var(--trans);
 }
-.welcome{
- position:fixed;inset:0;z-index:10;
- background:radial-gradient(circle at 50% 35%,#28583a,#10251b 65%);
- display:flex;flex-direction:column;
- justify-content:center;align-items:center;
- text-align:center;padding:25px;
- transition:opacity .7s;
-}
-.welcome h1{font-size:32px;color:#a6edb5;letter-spacing:2px;margin-bottom:15px}
-.welcome p{color:#d0dfd3;margin-bottom:35px}
-.welcome button{font-size:16px;padding:15px 28px}
-.logo{font-size:65px;margin-bottom:22px}
+.stat-card:hover{border-color:var(--border2)}
 .section-label{
- color:var(--green);
- font-size:12px;
- font-weight:bold;
- text-transform:uppercase;
- letter-spacing:1px;
- margin-bottom:12px;
+  color:var(--green);
+  font-size:11px;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:1.4px;
+  margin-bottom:11px;
 }
 .badge{
- display:inline-block;
- background:#294a34;
- color:#a9e8b8;
- border-radius:20px;
- padding:5px 9px;
- font-size:11px;
+  display:inline-block;
+  background:rgba(92,189,119,.15);
+  color:var(--green);
+  border:1px solid rgba(92,189,119,.3);
+  border-radius:20px;
+  padding:4px 11px;
+  font-size:11px;
+  font-weight:600;
 }
 .form-title{color:var(--green)}
+.search-wrap{position:relative;margin-bottom:14px}
+.search-wrap input{margin:0;padding-left:40px}
+.search-wrap::before{
+  content:"🔍";
+  position:absolute;left:14px;top:50%;transform:translateY(-50%);
+  font-size:14px;opacity:.6;pointer-events:none;
+}
+#toastBox{
+  position:fixed;
+  top:16px;left:50%;transform:translateX(-50%);
+  z-index:200;
+  display:flex;flex-direction:column;gap:9px;
+  width:calc(100% - 32px);
+  max-width:420px;
+  pointer-events:none;
+}
+.toast{
+  background:linear-gradient(135deg,var(--surface3),var(--surface2));
+  border:1px solid var(--border2);
+  border-left:4px solid var(--green2);
+  border-radius:12px;
+  padding:13px 16px;
+  font-size:13.5px;
+  font-weight:600;
+  color:var(--text);
+  box-shadow:0 8px 28px rgba(0,0,0,.4);
+  animation:toastIn .32s cubic-bezier(.2,.9,.3,1.2);
+  pointer-events:auto;
+  display:flex;align-items:center;gap:10px;
+}
+.toast.success{border-left-color:var(--green2)}
+.toast.error{border-left-color:var(--red)}
+.toast.warn{border-left-color:var(--amber)}
+.toast .t-ico{font-size:16px;flex-shrink:0}
+.toast.out{animation:toastOut .3s ease forwards}
+@keyframes toastIn{from{opacity:0;transform:translateY(-16px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes toastOut{to{opacity:0;transform:translateY(-16px) scale(.96)}}
+#modalOverlay{
+  position:fixed;inset:0;z-index:150;
+  background:rgba(5,12,8,.7);
+  backdrop-filter:blur(4px);
+  display:flex;align-items:center;justify-content:center;
+  padding:22px;
+  animation:fadeIn .2s ease;
+}
+#modalOverlay.hidden{display:none}
+.modal{
+  background:linear-gradient(150deg,var(--surface3),var(--surface));
+  border:1px solid var(--border2);
+  border-radius:18px;
+  padding:24px 22px;
+  max-width:380px;width:100%;
+  box-shadow:0 20px 60px rgba(0,0,0,.6);
+  animation:modalIn .28s cubic-bezier(.2,.9,.3,1.15);
+}
+@keyframes modalIn{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
+.modal h3{font-size:17px;margin-bottom:11px}
+.modal p{font-size:13.5px;color:var(--muted);line-height:1.6;margin-bottom:20px}
+.modal-actions{display:flex;gap:10px}
+.modal-actions button{flex:1}
+.empty{
+  text-align:center;
+  padding:28px 14px;
+  color:var(--muted);
+  font-size:13px;
+}
+.empty .e-ico{font-size:36px;display:block;margin-bottom:10px;opacity:.5}
 @media(min-width:600px){
- .grid{grid-template-columns:repeat(3,1fr)}
- .stats-grid{grid-template-columns:repeat(4,1fr)}
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .stats-grid{grid-template-columns:repeat(4,1fr)}
+  header h1{font-size:24px}
 }
 </style>
 </head>
-
 <body>
 
 <div class="welcome" id="welcome">
- <div class="logo">🌿</div>
- <h1>САДОВОД ПРО</h1>
- <p>ДОБРО ПОЖАЛОВАТЬ!</p>
- <button onclick="enterApp()">Начать работу</button>
- <p class="small" style="margin-top:25px">Управление закупками и складом</p>
+  <div class="logo">🌿</div>
+  <h1>САДОВОД ПРО</h1>
+  <p>ДОБРО ПОЖАЛОВАТЬ!</p>
+  <button onclick="App.enter()">Начать работу</button>
+  <p class="small" style="margin-top:28px">Управление закупками и складом</p>
 </div>
 
 <header>
- <h1>🌿 Садовод Про</h1>
- <p>Система управления торговлей</p>
+  <h1>🌿 Садовод Про</h1>
+  <p>Система управления торговлей</p>
 </header>
 
 <main>
 
 <section id="home">
- <div class="section-label">Обзор бизнеса</div>
- <h2>Главная</h2>
-
- <div class="grid stats-grid">
-  <div class="stat-card">
-   <div class="small">Товаров</div>
-   <div class="stat green" id="totalProducts">0</div>
+  <div class="section-label">Обзор бизнеса</div>
+  <h2>Главная</h2>
+  <div class="grid stats-grid">
+    <div class="stat-card">
+      <div class="small">Товаров</div>
+      <div class="stat green" id="totalProducts">0</div>
+    </div>
+    <div class="stat-card">
+      <div class="small">Остаток</div>
+      <div class="stat green" id="totalStock">0</div>
+    </div>
+    <div class="stat-card">
+      <div class="small">Продажи</div>
+      <div class="stat" id="totalSales">0 ₽</div>
+    </div>
+    <div class="stat-card">
+      <div class="small">Прибыль</div>
+      <div class="stat green" id="totalProfit">0 ₽</div>
+    </div>
   </div>
-  <div class="stat-card">
-   <div class="small">Остаток</div>
-   <div class="stat green" id="totalStock">0</div>
+  <h3 class="mt">Разделы приложения</h3>
+  <div class="grid">
+    <div class="menu" onclick="App.go('products')"><span class="ico">📦</span><b>Товары</b></div>
+    <div class="menu" onclick="App.go('purchases')"><span class="ico">🛒</span><b>Закупки</b></div>
+    <div class="menu" onclick="App.go('warehouse')"><span class="ico">🏬</span><b>Склад</b></div>
+    <div class="menu" onclick="App.go('sales')"><span class="ico">💰</span><b>Продажи</b></div>
+    <div class="menu" onclick="App.go('clients')"><span class="ico">👥</span><b>Клиенты</b></div>
+    <div class="menu" onclick="App.go('stats')"><span class="ico">📊</span><b>Статистика</b></div>
+    <div class="menu" onclick="App.go('settings')"><span class="ico">⚙️</span><b>Настройки</b></div>
   </div>
-  <div class="stat-card">
-   <div class="small">Продажи</div>
-   <div class="stat" id="totalSales">0 ₽</div>
-  </div>
-  <div class="stat-card">
-   <div class="small">Прибыль</div>
-   <div class="stat green" id="totalProfit">0 ₽</div>
-  </div>
- </div>
-
- <h3 style="margin-top:25px">Разделы приложения</h3>
- <div class="grid">
-  <div class="menu" onclick="showPage('products')"><div class="ico">📦</div><b>Товары</b></div>
-  <div class="menu" onclick="showPage('purchases')"><div class="ico">🛒</div><b>Закупки</b></div>
-  <div class="menu" onclick="showPage('warehouse')"><div class="ico">🏬</div><b>Склад</b></div>
-  <div class="menu" onclick="showPage('sales')"><div class="ico">💰</div><b>Продажи</b></div>
-  <div class="menu" onclick="showPage('clients')"><div class="ico">👥</div><b>Клиенты</b></div>
-  <div class="menu" onclick="showPage('stats')"><div class="ico">📊</div><b>Статистика</b></div>
-  <div class="menu" onclick="showPage('settings')"><div class="ico">⚙️</div><b>Настройки</b></div>
- </div>
 </section>
 
 <section id="products" class="hidden">
- <div class="section-label">Каталог</div>
- <h2>Товары</h2>
-
- <div class="card hidden" id="editCard">
-  <h3 class="form-title">✏️ Редактирование товара</h3>
-
-  <label>Название товара</label>
-  <input id="editName" placeholder="Название товара">
-
-  <label>Артикул</label>
-  <input id="editCode" placeholder="Артикул">
-
-  <label>Закупочная цена</label>
-  <input id="editBuy" type="number" min="0" step="0.01">
-
-  <label>Цена продажи</label>
-  <input id="editSell" type="number" min="0" step="0.01">
-
-  <label>Количество</label>
-  <input id="editQty" type="number" min="0" step="1">
-
-  <button onclick="updateProduct()">Сохранить изменения</button>
-  <button class="secondary" onclick="cancelEdit()" style="margin-top:8px">Отмена</button>
- </div>
-
- <div class="card">
-  <h3>Добавить товар</h3>
-
-  <label>Название товара</label>
-  <input id="pName" placeholder="Например: Футболка">
-
-  <label>Артикул</label>
-  <input id="pCode" placeholder="Артикул">
-
-  <label>Закупочная цена</label>
-  <input id="pBuy" type="number" min="0" step="0.01" placeholder="0">
-
-  <label>Цена продажи</label>
-  <input id="pSell" type="number" min="0" step="0.01" placeholder="0">
-
-  <label>Количество</label>
-  <input id="pQty" type="number" min="0" step="1" placeholder="0">
-
-  <button onclick="addProduct()">+ Добавить товар</button>
- </div>
-
- <div class="card">
-  <h3>Список товаров</h3>
-  <div id="productList" class="small">Товаров пока нет</div>
- </div>
+  <div class="section-label">Каталог</div>
+  <h2>Товары</h2>
+  <div class="card hidden" id="editCard">
+    <h3 class="form-title">✏️ Редактирование товара</h3>
+    <label>Название товара</label>
+    <input id="editName" placeholder="Название">
+    <label>Артикул</label>
+    <input id="editCode" placeholder="Артикул">
+    <label>Закупочная цена</label>
+    <input id="editBuy" type="number" min="0" step="0.01" placeholder="0">
+    <label>Цена продажи</label>
+    <input id="editSell" type="number" min="0" step="0.01" placeholder="0">
+    <label>Количество</label>
+    <input id="editQty" type="number" min="0" step="1" placeholder="0">
+    <button onclick="Products.saveEdit()">Сохранить изменения</button>
+    <button class="secondary mt" onclick="Products.cancelEdit()">Отмена</button>
+  </div>
+  <div class="card">
+    <h3>Добавить товар</h3>
+    <label>Название товара</label>
+    <input id="pName" placeholder="Например: Футболка">
+    <label>Артикул</label>
+    <input id="pCode" placeholder="Артикул">
+    <label>Закупочная цена</label>
+    <input id="pBuy" type="number" min="0" step="0.01" placeholder="0">
+    <label>Цена продажи</label>
+    <input id="pSell" type="number" min="0" step="0.01" placeholder="0">
+    <label>Количество</label>
+    <input id="pQty" type="number" min="0" step="1" placeholder="0">
+    <button onclick="Products.add()">+ Добавить товар</button>
+  </div>
+  <div class="card">
+    <h3>Список товаров</h3>
+    <div class="search-wrap">
+      <input id="productSearch" placeholder="Поиск по названию или артикулу" oninput="Products.render()">
+    </div>
+    <div id="productList" class="small"></div>
+  </div>
 </section>
 
 <section id="purchases" class="hidden">
- <div class="section-label">Поступление товара</div>
- <h2>Закупки</h2>
- <div class="card">
-  <h3>Оформить закупку</h3>
-  <label>Товар</label>
-  <select id="purchaseProduct"></select>
-  <label>Количество</label>
-  <input id="purchaseQty" type="number" min="1" step="1" placeholder="Количество">
-  <button onclick="addPurchase()">Сохранить закупку</button>
- </div>
- <div class="card">
-  <h3>История закупок</h3>
-  <div id="purchaseList" class="small">Закупок пока нет</div>
- </div>
+  <div class="section-label">Поступление товара</div>
+  <h2>Закупки</h2>
+  <div class="card">
+    <h3>Оформить закупку</h3>
+    <label>Товар</label>
+    <select id="purchaseProduct"></select>
+    <label>Количество</label>
+    <input id="purchaseQty" type="number" min="1" step="1" placeholder="Количество">
+    <button onclick="Purchases.add()">Сохранить закупку</button>
+  </div>
+  <div class="card">
+    <h3>История закупок</h3>
+    <div id="purchaseList" class="small"></div>
+  </div>
 </section>
 
 <section id="warehouse" class="hidden">
- <div class="section-label">Учёт остатков</div>
- <h2>Склад</h2>
- <div class="card">
-  <h3>Текущие остатки</h3>
-  <div id="warehouseList">Нет товаров</div>
- </div>
+  <div class="section-label">Учёт остатков</div>
+  <h2>Склад</h2>
+  <div class="card">
+    <h3>Текущие остатки</h3>
+    <div id="warehouseList"></div>
+  </div>
 </section>
 
 <section id="sales" class="hidden">
- <div class="section-label">Реализация товара</div>
- <h2>Продажи</h2>
- <div class="card">
-  <h3>Оформить продажу</h3>
-  <label>Товар</label>
-  <select id="saleProduct"></select>
-  <label>Количество</label>
-  <input id="saleQty" type="number" min="1" step="1" placeholder="Количество">
-  <button onclick="addSale()">Продать</button>
- </div>
- <div class="card">
-  <h3>История продаж</h3>
-  <div id="saleList" class="small">Продаж пока нет</div>
- </div>
+  <div class="section-label">Реализация товара</div>
+  <h2>Продажи</h2>
+  <div class="card">
+    <h3>Оформить продажу</h3>
+    <label>Товар</label>
+    <select id="saleProduct"></select>
+    <label>Количество</label>
+    <input id="saleQty" type="number" min="1" step="1" placeholder="Количество">
+    <label>Клиент (необязательно)</label>
+    <select id="saleClient"></select>
+    <button onclick="Sales.add()">Продать</button>
+  </div>
+  <div class="card">
+    <h3>История продаж</h3>
+    <div id="saleList" class="small"></div>
+  </div>
 </section>
 
 <section id="clients" class="hidden">
- <div class="section-label">Покупатели</div>
- <h2>Клиенты</h2>
- <div class="card">
-  <h3>Добавить клиента</h3>
-  <label>Имя клиента</label>
-  <input id="clientName" placeholder="Имя">
-  <label>Телефон</label>
-  <input id="clientPhone" placeholder="+7...">
-  <button onclick="addClient()">+ Добавить клиента</button>
- </div>
- <div class="card">
-  <h3>Список клиентов</h3>
-  <div id="clientList" class="small">Клиентов пока нет</div>
- </div>
+  <div class="section-label">Покупатели</div>
+  <h2>Клиенты</h2>
+  <div class="card">
+    <h3>Добавить клиента</h3>
+    <label>Имя клиента</label>
+    <input id="clientName" placeholder="Имя">
+    <label>Телефон</label>
+    <input id="clientPhone" placeholder="+7...">
+    <button onclick="Clients.add()">+ Добавить клиента</button>
+  </div>
+  <div class="card">
+    <h3>Список клиентов</h3>
+    <div id="clientList" class="small"></div>
+  </div>
 </section>
 
 <section id="stats" class="hidden">
- <div class="section-label">Финансовый обзор</div>
- <h2>Отчёты</h2>
-
- <div class="card">
-  <h3>Выбери период</h3>
-  <div class="item-actions">
-   <button onclick="chooseReport('today')">Сегодня</button>
-   <button class="secondary" onclick="chooseReport('week')">7 дней</button>
-   <button class="secondary" onclick="chooseReport('month')">30 дней</button>
-  </div>
- </div>
-
- <div class="grid">
-  <div class="stat-card">
-   <div class="small">Выручка</div>
-   <div class="stat green" id="rRevenue">0 ₽</div>
-  </div>
-  <div class="stat-card">
-   <div class="small">Себестоимость</div>
-   <div class="stat" id="rCost">0 ₽</div>
-  </div>
-  <div class="stat-card">
-   <div class="small">Чистая прибыль</div>
-   <div class="stat green" id="rProfit">0 ₽</div>
-  </div>
-  <div class="stat-card">
-   <div class="small">Количество продаж</div>
-   <div class="stat" id="rCount">0</div>
-  </div>
- </div>
-
- <div class="card" style="margin-top:14px">
-  <div class="small">Продано единиц товара</div>
-  <div class="stat green" id="rQty">0</div>
- </div>
- </section>
+  <div class="section-label">Финансовый обзор</div>
+  <h2>Статистика</h2>
+  <div class="card"><div class="small">Общая выручка</div><div class="stat green" id="sRevenue">0 ₽</div></div>
+  <div class="card"><div class="small">Себестоимость проданного</div><div class="stat" id="sCost">0 ₽</div></div>
+  <div class="card"><div class="small">Прибыль</div><div class="stat green" id="sProfit">0 ₽</div></div>
+  <div class="card"><div class="small">Количество продаж</div><div class="stat" id="sCount">0</div></div>
+</section>
 
 <section id="settings" class="hidden">
- <div class="section-label">Управление приложением</div>
- <h2>Настройки</h2>
-
- <div class="card">
-  <h3>Валюта</h3>
-  <select id="currency" onchange="saveCurrency()">
-   <option value="₽">Российский рубль (₽)</option>
-   <option value="$">Доллар ($)</option>
-   <option value="ЅМ">Сомони (ЅМ)</option>
-  </select>
- </div>
-
- <div class="card">
-  <h3>Управление товарами</h3>
-  <p class="small" style="margin-bottom:12px">Удалить все товары и обнулить склад. История продаж, закупок и клиенты останутся.</p>
-  <button class="danger" onclick="resetProducts()">Сбросить все товары</button>
- </div>
-
- <div class="card">
-  <h3>Данные приложения</h3>
-  <button class="secondary" onclick="exportData()">Скачать резервную копию</button>
-  <br><br>
-  <button class="danger" onclick="clearData()">Удалить все данные</button>
- </div>
-
- <div class="card">
-  <div class="small">Садовод Про · Версия 1.2</div>
-  <div class="badge" style="margin-top:9px">Система складского учёта</div>
- </div>
+  <div class="section-label">Управление приложением</div>
+  <h2>Настройки</h2>
+  <div class="card">
+    <h3>Валюта</h3>
+    <select id="currency" onchange="Settings.saveCurrency()">
+      <option value="₽">Российский рубль (₽)</option>
+      <option value="$">Доллар ($)</option>
+      <option value="ЅМ">Сомони (ЅМ)</option>
+      <option value="€">Евро (€)</option>
+    </select>
+  </div>
+  <div class="card">
+    <h3>Управление товарами</h3>
+    <p class="small" style="margin-bottom:12px">Удалить все товары и обнулить склад. История продаж, закупок и клиенты останутся.</p>
+    <button class="danger" onclick="Settings.resetProducts()">Сбросить все товары</button>
+  </div>
+  <div class="card">
+    <h3>Данные приложения</h3>
+    <button class="secondary" onclick="Settings.exportData()">📥 Скачать резервную копию</button>
+    <div class="mt"></div>
+    <button class="secondary" onclick="document.getElementById('importFile').click()">📤 Загрузить из файла</button>
+    <input type="file" id="importFile" accept="application/json" class="hidden" onchange="Settings.importData(event)">
+    <div class="mt"></div>
+    <button class="danger" onclick="Settings.clearData()">Удалить все данные</button>
+  </div>
+  <div class="card">
+    <div class="small">Садовод Про · Версия 2.0</div>
+    <div class="badge mt">Система складского учёта</div>
+  </div>
 </section>
 
 </main>
 
 <nav>
- <button class="active" onclick="showPage('home',this)">Главная</button>
- <button onclick="showPage('products',this)">Товары</button>
- <button onclick="showPage('warehouse',this)">Склад</button>
- <button onclick="showPage('sales',this)">Продажи</button>
- <button onclick="showPage('settings',this)">Настройки</button>
+  <button class="active" data-page="home" onclick="App.go('home',this)">Главная</button>
+  <button data-page="products" onclick="App.go('products',this)">Товары</button>
+  <button data-page="warehouse" onclick="App.go('warehouse',this)">Склад</button>
+  <button data-page="sales" onclick="App.go('sales',this)">Продажи</button>
+  <button data-page="settings" onclick="App.go('settings',this)">Настройки</button>
 </nav>
 
-<script>
-let products=JSON.parse(localStorage.getItem('sp_products')||'[]');
-let purchases=JSON.parse(localStorage.getItem('sp_purchases')||'[]');
-let sales=JSON.parse(localStorage.getItem('sp_sales')||'[]');
-let clients=JSON.parse(localStorage.getItem('sp_clients')||'[]');
-let currency=localStorage.getItem('sp_currency')||'₽';
-let editingId=null;
-let reportRange='today';
+<div id="toastBox"></div>
 
-function chooseReport(range){
- reportRange=range;
- renderReport();
-}
+<div id="modalOverlay" class="hidden">
+  <div class="modal">
+    <h3 id="modalTitle">Подтверждение</h3>
+    <p id="modalText">Вы уверены?</p>
+    <div class="modal-actions">
+      <button class="secondary" onclick="UI.closeModal(false)">Отмена</button>
+      <button class="danger" onclick="UI.closeModal(true)">Подтвердить</button>
+    </div>
+  </div>
+</div>
 
-function renderReport(){
- const now=new Date();
- const start=new Date(now);
- start.setHours(0,0,0,0);
+  <script>
+"use strict";
 
- if(reportRange==='week')start.setDate(start.getDate()-6);
- if(reportRange==='month')start.setDate(start.getDate()-29);
+const Storage = {
+  KEY_PRODUCTS: 'sp_products',
+  KEY_PURCHASES: 'sp_purchases',
+  KEY_SALES: 'sp_sales',
+  KEY_CLIENTS: 'sp_clients',
+  KEY_CURRENCY: 'sp_currency',
 
- const filtered=sales.filter(s=>{
-  let time=Number(s.timestamp)||0;
+  safeParse(key, fallback){
+    try{
+      const raw = localStorage.getItem(key);
+      if(!raw) return fallback;
+      const parsed = JSON.parse(raw);
+      return parsed ?? fallback;
+    }catch(e){
+      console.warn('Storage parse error:', key, e);
+      return fallback;
+    }
+  },
 
-  if(!time){
-   const match=String(s.date||'').match(
-    /(\d{1,2})\.(\d{1,2})\.(\d{4})(?:,\s*(\d{1,2}):(\d{2}):(\d{2}))?/
-   );
+  set(key, value){
+    try{
+      localStorage.setItem(key, JSON.stringify(value));
+      return true;
+    }catch(e){
+      console.error('Storage set error:', key, e);
+      UI.toast('Ошибка сохранения данных', 'error');
+      return false;
+    }
+  },
 
-   if(match){
-    time=new Date(
-     Number(match[3]),
-     Number(match[2])-1,
-     Number(match[1]),
-     Number(match[4]||0),
-     Number(match[5]||0),
-     Number(match[6]||0)
-    ).getTime();
-   }
+  getString(key, fallback){
+    try{
+      return localStorage.getItem(key) ?? fallback;
+    }catch(e){
+      return fallback;
+    }
+  },
+
+  setString(key, value){
+    try{ localStorage.setItem(key, value); }catch(e){ console.error(e); }
   }
-
-  return time>=start.getTime() && time<=now.getTime();
- });
-
- const revenue=filtered.reduce((a,s)=>a+s.price*s.qty,0);
- const cost=filtered.reduce((a,s)=>a+s.buy*s.qty,0);
- const profit=revenue-cost;
- const qty=filtered.reduce((a,s)=>a+s.qty,0);
-
- el('rRevenue').textContent=money(revenue);
- el('rCost').textContent=money(cost);
- el('rProfit').textContent=money(profit);
- el('rCount').textContent=filtered.length;
- el('rQty').textContent=qty;
- }
-function el(id){return document.getElementById(id)}
-
-function save(){
- localStorage.setItem('sp_products',JSON.stringify(products));
- localStorage.setItem('sp_purchases',JSON.stringify(purchases));
- localStorage.setItem('sp_sales',JSON.stringify(sales));
- localStorage.setItem('sp_clients',JSON.stringify(clients));
-}
-
-function money(n){
- return Number(n||0).toLocaleString('ru-RU')+' '+currency;
-}
-
-function enterApp(){
- el('welcome').style.opacity='0';
- setTimeout(()=>{
-  let w=el('welcome');
-  if(w)w.remove();
- },700);
-}
-
-function showPage(id,btn){
- document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
- el(id).classList.remove('hidden');
-
- document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
-
- if(btn){
-  btn.classList.add('active');
- }else{
-  document.querySelectorAll('nav button').forEach(b=>{
-   if(b.getAttribute('onclick')?.includes("'"+id+"'"))b.classList.add('active');
-  });
- }
-
- refresh();
-}
-
-function addProduct(){
- let name=el('pName').value.trim();
- let buy=Number(el('pBuy').value);
- let sell=Number(el('pSell').value);
- let qty=Number(el('pQty').value);
-
- if(!name||el('pBuy').value===''||el('pSell').value===''||el('pQty').value===''||
- buy<0||sell<0||qty<0||!Number.isFinite(buy+sell+qty)||!Number.isInteger(qty)){
-  alert('Заполни все поля правильно');
-  return;
- }
-
- products.push({
-  id:Date.now(),
-  name,
-  code:el('pCode').value.trim(),
-  buy,sell,qty
- });
-
- save();
-
- ['pName','pCode','pBuy','pSell','pQty'].forEach(id=>el(id).value='');
-
- refresh();
- alert('Товар добавлен');
-}
-
-function editProduct(id){
- let p=products.find(x=>x.id===id);
- if(!p)return;
-
- editingId=id;
-
- el('editName').value=p.name;
- el('editCode').value=p.code||'';
- el('editBuy').value=p.buy;
- el('editSell').value=p.sell;
- el('editQty').value=p.qty;
-
- el('editCard').classList.remove('hidden');
-
- el('editCard').scrollIntoView({behavior:'smooth',block:'start'});
-}
-
-function updateProduct(){
- let p=products.find(x=>x.id===editingId);
- if(!p)return;
-
- let name=el('editName').value.trim();
- let buy=Number(el('editBuy').value);
- let sell=Number(el('editSell').value);
- let qty=Number(el('editQty').value);
-
- if(!name||el('editBuy').value===''||el('editSell').value===''||el('editQty').value===''||
- buy<0||sell<0||qty<0||!Number.isFinite(buy+sell+qty)||!Number.isInteger(qty)){
-  alert('Проверь заполнение полей');
-  return;
- }
-
- p.name=name;
- p.code=el('editCode').value.trim();
- p.buy=buy;
- p.sell=sell;
- p.qty=qty;
-
- save();
- cancelEdit();
- refresh();
- alert('Изменения сохранены');
-}
-
-function cancelEdit(){
- editingId=null;
- el('editCard').classList.add('hidden');
-
- ['editName','editCode','editBuy','editSell','editQty'].forEach(id=>{
-  el(id).value='';
- });
-}
-
-function deleteProduct(id){
- if(!confirm('Удалить товар?'))return;
-
- products=products.filter(p=>p.id!==id);
-
- if(editingId===id)cancelEdit();
-
- save();
- refresh();
-}
-
-function addPurchase(){
- let id=Number(el('purchaseProduct').value);
- let qty=Number(el('purchaseQty').value);
- let p=products.find(x=>x.id===id);
-
- if(!p||!Number.isInteger(qty)||qty<=0){
-  alert('Выбери товар и укажи количество');
-  return;
- }
-
- p.qty+=qty;
-
- purchases.unshift({
-  name:p.name,
-  qty,
-  date:new Date().toLocaleString('ru-RU'),
-  sum:p.buy*qty
- });
-
- el('purchaseQty').value='';
- save();
- refresh();
- alert('Закупка сохранена');
-}
-
-function addSale(){
- let id=Number(el('saleProduct').value);
- let qty=Number(el('saleQty').value);
- let p=products.find(x=>x.id===id);
-
- if(!p||!Number.isInteger(qty)||qty<=0){
-  alert('Выбери товар и укажи количество');
-  return;
- }
-
- if(p.qty<qty){
-  alert('Недостаточно товара на складе');
-  return;
- }
-
- p.qty-=qty;
-
- sales.unshift({
-  name:p.name,
-  qty,
-  price:p.sell,
-  buy:p.buy,
-  date:new Date().toLocaleString('ru-RU'),
-timestamp:Date.now()
- });
-
- el('saleQty').value='';
- save();
- refresh();
- alert('Продажа оформлена');
-}
-
-function addClient(){
- let name=el('clientName').value.trim();
- let phone=el('clientPhone').value.trim();
-
- if(!name){
-  alert('Введи имя клиента');
-  return;
- }
-
- clients.push({name,phone});
-
- el('clientName').value='';
- el('clientPhone').value='';
-
- save();
- refresh();
- alert('Клиент добавлен');
-}
-
-function refresh(){
- el('totalProducts').textContent=products.length;
- el('totalStock').textContent=products.reduce((a,p)=>a+Number(p.qty||0),0);
-
- let revenue=sales.reduce((a,s)=>a+s.price*s.qty,0);
- let cost=sales.reduce((a,s)=>a+s.buy*s.qty,0);
- let profit=revenue-cost;
-
- el('totalSales').textContent=money(revenue);
- el('totalProfit').textContent=money(profit);
-
- el('sRevenue').textContent=money(revenue);
- el('sCost').textContent=money(cost);
- el('sProfit').textContent=money(profit);
- el('sCount').textContent=sales.length;
-
- el('productList').innerHTML=products.length?products.map(p=>`
- <div class="item">
-  <div class="row">
-   <b>${escapeHTML(p.name)}</b>
-   <span class="green">${money(p.sell)}</span>
-  </div>
-  <div class="small">
-   Артикул: ${escapeHTML(p.code||'—')}<br>
-   Закупка: ${money(p.buy)}<br>
-   Остаток: <b>${p.qty} шт.</b>
-  </div>
-  <div class="item-actions">
-   <button class="edit" onclick="editProduct(${p.id})">✏️ Редактировать</button>
-   <button class="danger" onclick="deleteProduct(${p.id})">Удалить</button>
-  </div>
- </div>`).join(''):'Товаров пока нет';
-
- el('warehouseList').innerHTML=products.length?products.map(p=>`
- <div class="item row">
-  <span>${escapeHTML(p.name)}</span>
-  <b class="green">${p.qty} шт.</b>
- </div>`).join(''):'Нет товаров';
-
- el('purchaseProduct').innerHTML=products.map(p=>
-  `<option value="${p.id}">${escapeHTML(p.name)}</option>`
- ).join('');
-
- el('saleProduct').innerHTML=products.map(p=>
-  `<option value="${p.id}">${escapeHTML(p.name)} — ${p.qty} шт.</option>`
- ).join('');
-
- el('purchaseList').innerHTML=purchases.length?purchases.map(x=>`
- <div class="item">
-  ${escapeHTML(x.name)} · +${x.qty} шт.
-  <div class="small">${escapeHTML(x.date)} · ${money(x.sum)}</div>
- </div>`).join(''):'Закупок пока нет';
-
- el('saleList').innerHTML=sales.length?sales.map(x=>`
- <div class="item">
-  ${escapeHTML(x.name)} · ${x.qty} шт.
-  <div class="small">${escapeHTML(x.date)} · ${money(x.price*x.qty)}</div>
- </div>`).join(''):'Продаж пока нет';
-
- el('clientList').innerHTML=clients.length?clients.map(x=>`
- <div class="item">
-  <b>${escapeHTML(x.name)}</b>
-  <div class="small">${escapeHTML(x.phone||'Телефон не указан')}</div>
- </div>`).join(''):'Клиентов пока нет';
-}
-
-function resetProducts(){
- if(!products.length){
-  alert('Список товаров уже пуст');
-  return;
- }
-
- if(!confirm('Удалить ВСЕ товары и обнулить склад? История продаж, закупок и клиенты останутся.'))return;
-
- products=[];
- cancelEdit();
- save();
- refresh();
-
- alert('Все товары удалены. Склад очищен.');
-}
-
-function saveCurrency(){
- currency=el('currency').value;
- localStorage.setItem('sp_currency',currency);
- refresh();
-}
-
-function exportData(){
- let data={products,purchases,sales,clients,currency};
- let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
- let url=URL.createObjectURL(blob);
- let a=document.createElement('a');
-
- a.href=url;
- a.download='sadovod-pro-backup.json';
- a.click();
-
- setTimeout(()=>URL.revokeObjectURL(url),1000);
-}
-
-function clearData(){
- if(!confirm('Удалить все товары, закупки, продажи и клиентов?'))return;
-
- products=[];
- purchases=[];
- sales=[];
- clients=[];
-
- cancelEdit();
- save();
- refresh();
-
- alert('Все данные удалены');
-}
-
-function escapeHTML(s){
- return String(s).replace(/[&<>"']/g,c=>({
-  '&':'&amp;',
-  '<':'&lt;',
-  '>':'&gt;',
-  '"':'&quot;',
-  "'":'&#39;'
- }[c]));
-}
-
-el('currency').value=currency;
-refresh();
+};
+
+const State = {
+  products: Storage.safeParse(Storage.KEY_PRODUCTS, []),
+  purchases: Storage.safeParse(Storage.KEY_PURCHASES, []),
+  sales: Storage.safeParse(Storage.KEY_SALES, []),
+  clients: Storage.safeParse(Storage.KEY_CLIENTS, []),
+  currency: Storage.getString(Storage.KEY_CURRENCY, '₽'),
+  editingId: null,
+
+  saveAll(){
+    Storage.set(Storage.KEY_PRODUCTS, this.products);
+    Storage.set(Storage.KEY_PURCHASES, this.purchases);
+    Storage.set(Storage.KEY_SALES, this.sales);
+    Storage.set(Storage.KEY_CLIENTS, this.clients);
+  },
+
+  saveCurrency(){
+    Storage.setString(Storage.KEY_CURRENCY, this.currency);
+  }
+};
+
+const Utils = {
+  el(id){ return document.getElementById(id); },
+
+  escapeHTML(s){
+    return String(s ?? '').replace(/[&<>"']/g, c => ({
+      '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+    }[c]));
+  },
+
+  money(n){
+    return Number(n || 0).toLocaleString('ru-RU', {maximumFractionDigits:2}) + ' ' + State.currency;
+  },
+
+  nowStr(){
+    return new Date().toLocaleString('ru-RU');
+  },
+
+  isNum(v){ return typeof v === 'number' && Number.isFinite(v); },
+
+  isPosInt(v){ return Number.isInteger(v) && v > 0; },
+
+  isNonNegInt(v){ return Number.isInteger(v) && v >= 0; },
+
+  nonNeg(v){ return this.isNum(v) && v >= 0; },
+
+  markError(input, on){
+    if(!input) return;
+    input.classList.toggle('error', !!on);
+  },
+
+  clearErrors(ids){
+    ids.forEach(id => this.markError(this.el(id), false));
+  },
+
+  emptyState(ico, text){
+    return `<div class="empty"><span class="e-ico">${ico}</span>${text}</div>`;
+  }
+};
+
+const UI = {
+  toast(msg, type = 'success'){
+    const box = Utils.el('toastBox');
+    if(!box) return;
+    const ico = { success:'✅', error:'⛔', warn:'⚠️' }[type] || 'ℹ️';
+    const t = document.createElement('div');
+    t.className = 'toast ' + type;
+    t.innerHTML = `<span class="t-ico">${ico}</span><span>${Utils.escapeHTML(msg)}</span>`;
+    box.appendChild(t);
+    setTimeout(() => {
+      t.classList.add('out');
+      setTimeout(() => t.remove(), 320);
+    }, 2800);
+  },
+
+  _modalResolve: null,
+
+  confirm(title, text){
+    return new Promise(resolve => {
+     Utils.el('modalTitle').textContent = title;
+      Utils.el('modalText').textContent = text;
+      Utils.el('modalOverlay').classList.remove('hidden');
+      this._modalResolve = resolve;
+    });
+  },
+
+  closeModal(result){
+    Utils.el('modalOverlay').classList.add('hidden');
+    const r = this._modalResolve;
+    this._modalResolve = null;
+    if(r) r(!!result);
+  }
+};
+    const Products = {
+  find(id){ return State.products.find(p => p.id === id); },
+
+  validateFields(name, code, buy, sell, qty, skipId){
+    let ok = true;
+    Utils.clearErrors(['pName','pCode','pBuy','pSell','pQty',
+                       'editName','editCode','editBuy','editSell','editQty']);
+
+    if(!name){
+      UI.toast('Введи название товара', 'error'); ok = false;
+    }
+    if(!Utils.nonNeg(buy)){
+      UI.toast('Закупочная цена должна быть числом ≥ 0', 'error'); ok = false;
+    }
+    if(!Utils.nonNeg(sell)){
+      UI.toast('Цена продажи должна быть числом ≥ 0', 'error'); ok = false;
+    }
+    if(!Utils.isNonNegInt(qty)){
+      UI.toast('Количество должно быть целым ≥ 0', 'error'); ok = false;
+    }
+    if(code){
+      const dup = State.products.find(p => p.code && p.code.toLowerCase() === code.toLowerCase() && p.id !== skipId);
+      if(dup){
+        UI.toast('Артикул уже используется: ' + dup.name, 'error'); ok = false;
+      }
+    }
+    return ok;
+  },
+
+  add(){
+    const name = Utils.el('pName').value.trim();
+    const code = Utils.el('pCode').value.trim();
+    const buyV = Utils.el('pBuy').value;
+    const sellV = Utils.el('pSell').value;
+    const qtyV = Utils.el('pQty').value;
+
+    if(buyV === '' || sellV === '' || qtyV === ''){
+      UI.toast('Заполни все поля', 'error'); return;
+    }
+
+    const buy = Number(buyV), sell = Number(sellV), qty = Number(qtyV);
+    if(!this.validateFields(name, code, buy, sell, qty, null)) return;
+
+    State.products.push({
+      id: Date.now() + Math.random(),
+      name, code, buy, sell, qty
+    });
+
+    State.saveAll();
+    ['pName','pCode','pBuy','pSell','pQty'].forEach(id => Utils.el(id).value = '');
+    this.render();
+    App.refreshStats();
+    UI.toast('Товар добавлен');
+  },
+
+  edit(id){
+    const p = this.find(id);
+    if(!p) return;
+    State.editingId = id;
+    Utils.el('editName').value = p.name;
+    Utils.el('editCode').value = p.code || '';
+    Utils.el('editBuy').value = p.buy;
+    Utils.el('editSell').value = p.sell;
+    Utils.el('editQty').value = p.qty;
+    Utils.el('editCard').classList.remove('hidden');
+    Utils.el('editCard').scrollIntoView({behavior:'smooth', block:'start'});
+  },
+
+  saveEdit(){
+    const p = this.find(State.editingId);
+    if(!p){ this.cancelEdit(); return; }
+
+    const name = Utils.el('editName').value.trim();
+    const code = Utils.el('editCode').value.trim();
+    const buyV = Utils.el('editBuy').value;
+    const sellV = Utils.el('editSell').value;
+    const qtyV = Utils.el('editQty').value;
+
+    if(buyV === '' || sellV === '' || qtyV === ''){
+      UI.toast('Заполни все поля', 'error'); return;
+    }
+
+    const buy = Number(buyV), sell = Number(sellV), qty = Number(qtyV);
+    if(!this.validateFields(name, code, buy, sell, qty, p.id)) return;
+
+    p.name = name; p.code = code; p.buy = buy; p.sell = sell; p.qty = qty;
+    State.saveAll();
+    this.cancelEdit();
+    this.render();
+    App.refreshStats();
+    UI.toast('Изменения сохранены');
+  },
+
+  cancelEdit(){
+    State.editingId = null;
+    Utils.el('editCard').classList.add('hidden');
+    ['editName','editCode','editBuy','editSell','editQty'].forEach(id => Utils.el(id).value = '');
+     },
+
+  async remove(id){
+    const p = this.find(id);
+    if(!p) return;
+    const ok = await UI.confirm('Удалить товар?', `Товар «${p.name}» будет удалён безвозвратно.`);
+    if(!ok) return;
+
+    State.products = State.products.filter(x => x.id !== id);
+    if(State.editingId === id) this.cancelEdit();
+    State.saveAll();
+    this.render();
+    App.refreshStats();
+    UI.toast('Товар удалён');
+  },
+
+  render(){
+    const q = (Utils.el('productSearch')?.value || '').toLowerCase().trim();
+    let list = State.products;
+    if(q){
+      list = list.filter(p =>
+        p.name.toLowerCase().includes(q) ||
+        (p.code || '').toLowerCase().includes(q)
+      );
+    }
+
+    const box = Utils.el('productList');
+    if(!State.products.length){
+      box.innerHTML = Utils.emptyState('📦', 'Товаров пока нет');
+      return;
+    }
+    if(!list.length){
+      box.innerHTML = Utils.emptyState('🔍', 'Ничего не найдено');
+      return;
+    }
+
+    box.innerHTML = list.map(p => `
+      <div class="item">
+        <div class="row">
+          <b>${Utils.escapeHTML(p.name)}</b>
+          <span class="green">${Utils.money(p.sell)}</span>
+        </div>
+        <div class="small">
+          Артикул: ${Utils.escapeHTML(p.code || '—')}<br>
+          Закупка: ${Utils.money(p.buy)}<br>
+          Остаток: <b>${p.qty} шт.</b>
+        </div>
+        <div class="item-actions">
+          <button class="edit" onclick="Products.edit(${p.id})">✏️ Редактировать</button>
+          <button class="danger" onclick="Products.remove(${p.id})">Удалить</button>
+        </div>
+      </div>`).join('');
+  }
+};
+
+const Purchases = {
+  add(){
+    const id = Number(Utils.el('purchaseProduct').value);
+    const qty = Number(Utils.el('purchaseQty').value);
+    const p = State.products.find(x => x.id === id);
+
+    if(!p){ UI.toast('Выбери товар', 'error'); return; }
+    if(!Utils.isPosInt(qty)){ UI.toast('Количество должно быть целым > 0', 'error'); return; }
+
+    p.qty += qty;
+    State.purchases.unshift({
+      productId: p.id,
+      name: p.name,
+      qty,
+      buy: p.buy,
+      sum: p.buy * qty,
+      date: Utils.nowStr(),
+      ts: Date.now()
+    });
+
+    Utils.el('purchaseQty').value = '';
+    State.saveAll();
+    this.render();
+    App.refreshStats();
+    UI.toast('Закупка сохранена');
+  },
+
+  render(){
+    const box = Utils.el('purchaseList');
+    if(!State.purchases.length){
+      box.innerHTML = Utils.emptyState('🛒', 'Закупок пока нет');
+    }else{
+      box.innerHTML = State.purchases.map(x => `
+        <div class="item">
+          <div class="row">
+            <span>${Utils.escapeHTML(x.name)} · <b class="green">+${x.qty} шт.</b></span>
+            <span class="small">${Utils.money(x.sum)}</span>
+          </div>
+          <div class="small">${Utils.escapeHTML(x.date)}</div>
+        </div>`).join('');
+    }
+
+    const sel = Utils.el('purchaseProduct');
+    const prev = sel.value;
+    sel.innerHTML = State.products.length
+      ? State.products.map(p => `<option value="${p.id}">${Utils.escapeHTML(p.name)}</option>`).join('')
+      : '<option value="">— нет товаров —</option>';
+    if(prev && State.products.some(p => String(p.id) === prev)) sel.value = prev;
+  }
+};
+
+const Sales = {
+  add(){
+    const id = Number(Utils.el('saleProduct').value);
+    const qty = Number(Utils.el('saleQty').value);
+    const clientId = Utils.el('saleClient').value;
+    const p = State.products.find(x => x.id === id);
+
+    if(!p){ UI.toast('Выбери товар', 'error'); return; }
+    if(!Utils.isPosInt(qty)){ UI.toast('Количество должно быть целым > 0', 'error'); return; }
+    if(p.qty < qty){ UI.toast('Недостаточно товара на складе', 'error'); return; }
+
+    p.qty -= qty;
+
+    let clientName = '';
+    if(clientId){
+      const c = State.clients.find(c => String(c.id) === clientId);
+      if(c) clientName = c.name;
+    }
+
+    State.sales.unshift({
+      productId: p.id,
+      name: p.name,
+      qty,
+      price: p.sell,
+           buy: p.buy,
+      clientName,
+      date: Utils.nowStr(),
+      ts: Date.now()
+    });
+
+    Utils.el('saleQty').value = '';
+    Utils.el('saleClient').value = '';
+    State.saveAll();
+    this.render();
+    App.refreshStats();
+    UI.toast('Продажа оформлена');
+  },
+
+  render(){
+    const box = Utils.el('saleList');
+    if(!State.sales.length){
+      box.innerHTML = Utils.emptyState('💰', 'Продаж пока нет');
+    }else{
+      box.innerHTML = State.sales.map(x => `
+        <div class="item">
+          <div class="row">
+            <span>${Utils.escapeHTML(x.name)} · <b class="green">${x.qty} шт.</b></span>
+            <span class="small">${Utils.money(x.price * x.qty)}</span>
+          </div>
+          <div class="small">
+            ${Utils.escapeHTML(x.date)}
+            ${x.clientName ? ' · 👤 ' + Utils.escapeHTML(x.clientName) : ''}
+          </div>
+        </div>`).join('');
+    }
+
+    const sel = Utils.el('saleProduct');
+    const prev = sel.value;
+    sel.innerHTML = State.products.length
+      ? State.products.map(p => `<option value="${p.id}">${Utils.escapeHTML(p.name)} — ${p.qty} шт.</option>`).join('')
+      : '<option value="">— нет товаров —</option>';
+    if(prev && State.products.some(p => String(p.id) === prev)) sel.value = prev;
+
+    const cs = Utils.el('saleClient');
+    cs.innerHTML = '<option value="">— без клиента —</option>' +
+      State.clients.map(c => `<option value="${c.id}">${Utils.escapeHTML(c.name)}</option>`).join('');
+  }
+};
+
+const Clients = {
+  add(){
+    const name = Utils.el('clientName').value.trim();
+    const phone = Utils.el('clientPhone').value.trim();
+    if(!name){ UI.toast('Введи имя клиента', 'error'); return; }
+
+    State.clients.push({ id: Date.now() + Math.random(), name, phone });
+    Utils.el('clientName').value = '';
+    Utils.el('clientPhone').value = '';
+    State.saveAll();
+    this.render();
+    Sales.render();
+    UI.toast('Клиент добавлен');
+  },
+
+  render(){
+    const box = Utils.el('clientList');
+    if(!State.clients.length){
+      box.innerHTML = Utils.emptyState('👥', 'Клиентов пока нет');
+      return;
+    }
+    box.innerHTML = State.clients.map(c => {
+      const count = State.sales.filter(s => s.clientName === c.name).length;
+      return `
+        <div class="item">
+          <div class="row">
+            <b>${Utils.escapeHTML(c.name)}</b>
+            ${count ? `<span class="badge">${count} покуп.</span>` : ''}
+          </div>
+          <div class="small">${Utils.escapeHTML(c.phone || 'Телефон не указан')}</div>
+        </div>`;
+    }).join('');
+  }
+};
+
+const Settings = {
+  saveCurrency(){
+    State.currency = Utils.el('currency').value;
+    State.saveCurrency();
+    App.refreshAll();
+    UI.toast('Валюта изменена');
+  },
+
+  async resetProducts(){
+    if(!State.products.length){ UI.toast('Список товаров уже пуст', 'warn'); return; }
+    const ok = await UI.confirm(
+      'Сбросить товары?',
+      'Все товары и остатки на складе будут удалены. История продаж, закупок и клиенты останутся.'
+    );
+    if(!ok) return;
+    State.products = [];
+    Products.cancelEdit();
+    State.saveAll();
+    App.refreshAll();
+    UI.toast('Все товары удалены');
+  },
+
+  exportData(){
+    const data = {
+      products: State.products,
+      purchases: State.purchases,
+      sales: State.sales,
+      clients: State.clients,
+      currency: State.currency,
+      exportedAt: new Date().toISOString()
+    };
+    const blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'sadovod-pro-backup-' + new Date().toISOString().slice(0,10) + '.json';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    UI.toast('Резервная копия скачана');
+  },
+
+  importData(ev){
+    const file = ev.target.files && ev.target.files[0];
+    if(!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try{
+        const data = JSON.parse(reader.result);
+        if(!data || typeof data !== 'object') throw new Error('bad format');
+        if(!Array.isArray(data.products)) throw new Error('no products');
+
+        UI.confirm('Импортировать данные?', 'Текущие данные будут заменены содержимым файла.')
+      .then(ok => {
+       if(!ok) return;
+            State.products = data.products || [];
+            State.purchases = data.purchases || [];
+            State.sales = data.sales || [];
+            State.clients = data.clients || [];
+            State.currency = data.currency || '₽';
+            State.saveAll();
+            State.saveCurrency();
+            Utils.el('currency').value = State.currency;
+            App.refreshAll();
+            UI.toast('Данные импортированы');
+          });
+      }catch(e){
+        console.error(e);
+        UI.toast('Ошибка чтения файла', 'error');
+      }
+    };
+    reader.readAsText(file);
+    ev.target.value = '';
+  },
+
+  async clearData(){
+    const ok = await UI.confirm(
+      'Удалить все данные?',
+      'Все товары, закупки, продажи и клиенты будут удалены безвозвратно.'
+    );
+    if(!ok) return;
+
+    State.products = [];
+    State.purchases = [];
+    State.sales = [];
+    State.clients = [];
+    Products.cancelEdit();
+    State.saveAll();
+    App.refreshAll();
+    UI.toast('Все данные удалены');
+  }
+};
+
+const App = {
+  currentPage: 'home',
+
+  enter(){
+    const w = Utils.el('welcome');
+    if(!w) return;
+    w.classList.add('hide');
+    setTimeout(() => w.remove(), 650);
+  },
+
+  go(page, btn){
+    this.currentPage = page;
+    document.querySelectorAll('main section').forEach(s => s.classList.add('hidden'));
+    const section = Utils.el(page);
+    if(section) section.classList.remove('hidden');
+
+    document.querySelectorAll('nav button').forEach(b => {
+      if(b.dataset.page === page) b.classList.add('active');
+      else b.classList.remove('active');
+    });
+
+    this.renderPage(page);
+    window.scrollTo({top:0, behavior:'smooth'});
+  },
+
+  renderPage(page){
+    if(page === 'home')      this.refreshStats();
+    if(page === 'products')  Products.render();
+    if(page === 'purchases') Purchases.render();
+    if(page === 'warehouse') this.renderWarehouse();
+    if(page === 'sales')     Sales.render();
+    if(page === 'clients')   Clients.render();
+    if(page === 'stats')     this.refreshStats();
+  },
+
+   refreshStats(){
+    const revenue = State.sales.reduce((a, s) => a + s.price * s.qty, 0);
+    const cost = State.sales.reduce((a, s) => a + s.buy * s.qty, 0);
+    const profit = revenue - cost;
+    const stock = State.products.reduce((a, p) => a + Number(p.qty || 0), 0);
+
+    Utils.el('totalProducts').textContent = State.products.length;
+    Utils.el('totalStock').textContent = stock;
+    Utils.el('totalSales').textContent = Utils.money(revenue);
+    Utils.el('totalProfit').textContent = Utils.money(profit);
+
+    Utils.el('sRevenue').textContent = Utils.money(revenue);
+    Utils.el('sCost').textContent = Utils.money(cost);
+    Utils.el('sProfit').textContent = Utils.money(profit);
+    Utils.el('sCount').textContent = State.sales.length;
+  },
+
+  renderWarehouse(){
+    const box = Utils.el('warehouseList');
+    if(!State.products.length){
+      box.innerHTML = Utils.emptyState('🏬', 'Нет товаров на складе');
+      return;
+    }
+    box.innerHTML = State.products.map(p => `
+      <div class="item row">
+        <span>${Utils.escapeHTML(p.name)}</span>
+        <b class="${p.qty > 0 ? 'green' : 'muted'}">${p.qty} шт.</b>
+      </div>`).join('');
+  },
+
+  refreshAll(){
+    this.refreshStats();
+    Products.render();
+    Purchases.render();
+    Sales.render();
+    Clients.render();
+    this.renderWarehouse();
+  },
+
+  init(){
+    Utils.el('currency').value = State.currency;
+    this.refreshAll();
+  }
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+  App.init();
+  App.go('home');
+});
+
+window.App = App;
+window.Products = Products;
+window.Purchases = Purchases;
+window.Sales = Sales;
+window.Clients = Clients;
+window.Settings = Settings;
+window.UI = UI;
 </script>
 </body>
 </html>
